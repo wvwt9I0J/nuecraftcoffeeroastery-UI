@@ -1,0 +1,131 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --color-bordo: #782C38;
+  --color-bordo-deep: #561C26;
+  --color-bordo-night: #341018;
+  --color-bordo-soft: #943C4A;
+  --color-cream: #FAF6EE;
+  --color-cream-soft: #FDFBF7;
+  --color-parchment: #EFE6D8;
+  --color-parchment-deep: #DFD1BC;
+  --color-gold: #B8925A;
+  --color-gold-bright: #D6B47E;
+  --color-ink: #22191A;
+  --color-roast-turk: #9C482C;
+  --color-roast-espresso: #782C38;
+  --color-roast-filtre: #1C5044;
+  --color-roast-dibek: #0E4B46;
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Caveat", cursive;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    background-color: #FAF6EE;
+    color: #22191A;
+    font-family: var(--font-sans);
+  }
+  body {
+    overflow-x: clip;
+    background-color: #FAF6EE;
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Tactile fine archival paper grain overlay */
+.paper-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Tone-on-tone Greek meander + coffee bean wallpaper for white/cream roastery stages */
+.greek-coffee-wallpaper {
+  background-color: #FAF6EE;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' fill='none'%3E%3Cg stroke='%23DECDB7' stroke-width='1.35' opacity='0.78'%3E%3Cpath d='M0 20H18V4H34V16H24V10H29M44 20H62V4H78V16H68V10H73M88 20H106V4H122V16H112V10H117M132 20H150V4H166V16H156V10H161M176 20H194V4H210V16H200V10H205'/%3E%3Cellipse cx='55' cy='96' rx='16' ry='22' transform='rotate(-22 55 96)'/%3E%3Cpath d='M48 76 C56 90 54 103 62 115'/%3E%3Cpath d='M145 78 h30 v24 c0 10-7 16-15 16 s-15-6-15-16 z M175 84 h8 c5 0 7 4 7 8 s-2 8-7 8 h-8'/%3E%3Cpath d='M153 69 c-2-5 2-9 0-14 M163 68 c-2-5 2-9 0-14'/%3E%3Ccircle cx='110' cy='162' r='18' stroke-dasharray='4 4'/%3E%3Cpath d='M110 138 v10 M110 176 v10 M86 162 h10 M124 162 h10'/%3E%3Cellipse cx='185' cy='172' rx='13' ry='18' transform='rotate(28 185 172)'/%3E%3Cpath d='M191 156 C183 168 186 177 179 187'/%3E%3Cpath d='M26 168 l18-8 14 26 -18 8 z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Deep burgundy subtle Greek & roast doodle wallpaper (inspired by nue-trase.pdf cover!) */
+.bordo-roast-wallpaper {
+  background-color: #782C38;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none'%3E%3Cg stroke='%23561C26' stroke-width='2.2' opacity='0.52'%3E%3Cellipse cx='54' cy='62' rx='19' ry='27' transform='rotate(-25 54 62)'/%3E%3Cpath d='M46 39 C55 56 53 71 62 86'/%3E%3Cpath d='M152 46 h38 v30 c0 12-9 20-19 20 s-19-8-19-20 z M190 54 h9 c6 0 9 5 9 10 s-3 10-9 10 h-9'/%3E%3Cpath d='M163 35 c-3-7 3-12 0-18 M177 35 c-3-7 3-12 0-18'/%3E%3Cpath d='M12 195 H32 V177 H50 V190 H39 V183 H45 M62 195 H82 V177 H100 V190 H89 V183 H95 M112 195 H132 V177 H150 V190 H139 V183 H145'/%3E%3Ccircle cx='185' cy='168' r='22'/%3E%3Cpath d='M185 138 v10 M185 188 v10 M155 168 h10 M205 168 h10'/%3E%3Cpath d='M36 135 l22 -14 l18 28 l-22 14 z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+/* Torn vintage newspaper scrap styling (inspired by 985e9b01144adb72d7721099f59f5c53.jpg) */
+.torn-paper {
+  clip-path: polygon(
+    1% 2%, 7% 0%, 15% 2%, 23% 0.5%, 31% 2.5%, 40% 0.5%, 49% 2%, 58% 0%, 67% 2.2%, 76% 0.5%, 85% 2%, 93% 0.5%, 99% 2.5%,
+    100% 12%, 98.8% 24%, 100% 37%, 99% 51%, 100% 66%, 98.8% 81%, 99.6% 96%,
+    93% 99.5%, 84% 97.8%, 75% 100%, 66% 98%, 57% 99.8%, 47% 97.6%, 38% 100%, 28% 98.2%, 19% 99.8%, 10% 97.8%, 2% 99.5%,
+    0% 88%, 1.2% 74%, 0% 59%, 1% 43%, 0% 28%, 1.2% 14%
+  );
+}
+
+.torn-paper-alt {
+  clip-path: polygon(
+    0.5% 3%, 9% 0.5%, 18% 2.8%, 28% 0.2%, 37% 2.5%, 48% 0.4%, 59% 2.6%, 70% 0.3%, 82% 2.2%, 92% 0.4%, 99.5% 2%,
+    99% 17%, 100% 34%, 98.6% 52%, 100% 72%, 99% 92%, 98% 99%,
+    89% 97.5%, 78% 100%, 67% 97.8%, 55% 99.6%, 43% 97.4%, 31% 100%, 20% 97.8%, 9% 99.6%, 1% 97.8%,
+    0.6% 80%, 0% 60%, 1.2% 40%, 0% 20%
+  );
+}
+
+.newsprint-bg {
+  background-color: #EFE5D3;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(34, 25, 26, 0.045) 0px,
+      rgba(34, 25, 26, 0.045) 1px,
+      transparent 1px,
+      transparent 11px
+    ),
+    radial-gradient(ellipse at 20% 18%, rgba(184, 146, 90, 0.16), transparent 65%),
+    radial-gradient(ellipse at 85% 85%, rgba(120, 44, 56, 0.08), transparent 60%);
+}
+
+.collage-shadow {
+  filter: drop-shadow(0 16px 26px rgba(52, 16, 24, 0.24));
+}
+
+.collage-shadow-soft {
+  filter: drop-shadow(0 10px 20px rgba(34, 25, 26, 0.16));
+}
+
+.arch-frame {
+  border-radius: 9999px 9999px 10px 10px;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #FAF6EE; }
+::-webkit-scrollbar-thumb { background: #782C38; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #561C26; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
